@@ -1,0 +1,40 @@
+/* Modern CSS Reset
+   Source: https://we.inc/guides/css-reset
+*/
+
+/* Width and height include padding and border. */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Spacing comes only from your own rules. */
+* {
+  margin: 0;
+}
+
+/* A taller line height and full-height body. */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* No baseline gap under images and no overflow. */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Inputs and buttons match surrounding text. */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Long URLs wrap instead of overflowing. */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* Even line lengths for short headings. */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
