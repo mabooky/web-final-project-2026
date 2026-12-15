@@ -179,6 +179,54 @@ a {
     pointer-events: none;
 }
 
+.mul-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    padding: var(--margin);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* .mul-modal { ... }에 적은 display: flex;로 인해 hidden 기본 동작이 무시되므로 명시적 지정 */
+.mul-modal[hidden] {
+    display: none;
+}
+
+.mul-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(11, 24, 32, 0.6);
+}
+
+.mul-modal__card {
+    position: relative;
+    min-width: 320px;
+    min-height: 240px;
+    padding: 48px 32px 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background-color: var(--color-surface);
+}
+
+.mul-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 9999px;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
 /* 사진 (지도처럼 아직 사진이 없는 자리는 그라디언트로 대체) */
 .photo {
     width: 100%;

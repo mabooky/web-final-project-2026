@@ -108,6 +108,20 @@
                 </form>
             </section>
         </main>
+        <div class="mul-modal success-modal" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title" hidden>
+            <div class="mul-modal__overlay"></div>
+            <div class="mul-modal__card success-modal__card">
+                <button type="button" class="mul-modal__close" aria-label="닫기">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentcolor"><path d="M6.4,19L5,17.6l5.6-5.6L5,6.4L6.4,5l5.6,5.6L17.6,5L19,6.4L13.4,12l5.6,5.6L17.6,19L12,13.4L6.4,19Z"/></svg>
+                </button>
+                <div class="success-modal__icon">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="36px" width="36px" fill="currentcolor"><path d="M9.55,18l-5.7-5.7l1.425-1.425L9.55,15.15l9.175-9.175L20.15,7.4L9.55,18Z"/></svg>
+                </div>
+                <h3 id="success-modal-title">예약 문의가 완료되었습니다</h3>
+                <p>남겨 주신 이메일로 1~2일 안에 회신드릴게요.</p>
+                <button type="button" class="mul-button mul-button--accent success-modal__confirm">확인</button>
+            </div>
+        </div>
         <footer>
             <div class="footer__row">
                 <div class="footer__brand">
@@ -140,4 +154,5 @@
         </footer>
     </body>
     <script src="./js/common.js"></script>
+    <script src="./js/contact.js"></script>
 </html>
