@@ -1,4 +1,3 @@
-/* ===== 폰트 (Pretendard 가변 폰트) ===== */
 @font-face {
     font-family: 'PretendardVariable';
     src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
@@ -6,9 +5,7 @@
     font-display: swap;
 }
 
-/* ===== 색상 변수 ===== */
-
-/* 라이트 모드 (모래빛 낮) */
+/* ----------------------------------- 색상 ----------------------------------- */
 :root {
     --color-bg: #F7F2EA;          /* 페이지 배경 */
     --color-surface: #FFFCF7;     /* 카드, 모달, 헤더, 입력칸 */
@@ -26,7 +23,6 @@
     --section-space: 112px;       /* 섹션 위아래 간격 */
 }
 
-/* 다크 모드 (밤바다): body에 dark 클래스가 붙으면 변수 값만 교체 */
 body.dark {
     --color-bg: #0B1820;
     --color-surface: #13252E;
@@ -40,12 +36,63 @@ body.dark {
     --color-error: #FF94A6;
 }
 
-/* ===== 기본 ===== */
+/* --------------------------------- 타이포그래피 --------------------------------- */
+/* PC 기준. 태블릿·모바일 값은 파일 아래 반응형 구간에서 이 변수만 바꾼다. */
+:root {
+    --font-size-h1: 48px;
+    --font-size-h2: 40px;
+    --font-size-h3: 28px;
+    --font-size-h4: 22px;
+    --font-size-h5: 18px;
+    --font-size-h6: 16px;
+    --font-size-p: 18px;
+    --font-size-small: 15px;
+}
+
+@media (max-width: 1023px) {
+    :root {
+        --font-size-h1: 40px;
+        --font-size-h2: 34px;
+        --font-size-h3: 24px;
+        --font-size-h4: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --font-size-h1: 32px;
+        --font-size-h2: 28px;
+        --font-size-h3: 22px;
+        --font-size-h4: 19px;
+        --font-size-h5: 17px;
+        --font-size-p: 17px;
+        --font-size-small: 14px;
+    }
+}
+
+/* ------------------------------------ 기본 요소 ------------------------------------ */
 body {
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: 'PretendardVariable', sans-serif;
-    font-size: 18px;
+    font-size: var(--font-size-p);
+}
+
+h1 { font-size: var(--font-size-h1); font-weight: 800; line-height: 1.2; }
+h2 { font-size: var(--font-size-h2); font-weight: 800; line-height: 1.25; }
+h3 { font-size: var(--font-size-h3); font-weight: 700; line-height: 1.35; }
+h4 { font-size: var(--font-size-h4); font-weight: 700; line-height: 1.4; }
+h5 { font-size: var(--font-size-h5); font-weight: 700; line-height: 1.4; }
+h6 { font-size: var(--font-size-h6); font-weight: 700; line-height: 1.4; }
+
+p {
+    font-size: var(--font-size-p);
+    line-height: 1.6;
+}
+
+small {
+    font-size: var(--font-size-small);
+    line-height: 1.5;
 }
 
 ul,
@@ -58,17 +105,74 @@ a {
     text-decoration: none;
 }
 
-/* ===== 섹션 공통 ===== */
-h2 {
-    font-size: 40px;
-    font-weight: 800;
-}
+/* ---------------------------------- 공용 컴포넌트 ---------------------------------- */
 
-.eyebrow {
+/* 영문 소제목 */
+.mul-eyebrow {
     color: var(--color-accent);
-    font-size: 15px;
+    font-size: var(--font-size-small);
     font-weight: 700;
     letter-spacing: 0.1em;
+}
+
+/* 버튼 (<a>, <button> 모두 사용). 글자는 h5 크기·굵기 */
+.mul-button {
+    position: relative;
+    height: 48px;
+    padding-inline: 24px;
+    border-radius: 9999px;
+    border: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-size-h5);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mul-button, .mul-button--accent { /* 지정하지 않는 경우 버튼 스타일 accent로 자동 설정 */
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.mul-button--outlined {
+    background: none;
+    color: inherit;
+    border: 1px solid currentcolor;
+}
+
+.mul-button::after { /* after 의사 요소를 활용해 상태 레이어 구현 */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mul-button:hover::after {
+    opacity: 0.08;
+}
+
+.mul-button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.mul-button:focus-visible::after {
+    opacity: 0.1;
+}
+
+.mul-button:active::after {
+    opacity: 0.1;
+}
+
+.mul-button:disabled,
+.mul-button[aria-disabled="true"] {
+    opacity: 0.38;
+    pointer-events: none;
 }
 
 /* 사진 (지도처럼 아직 사진이 없는 자리는 그라디언트로 대체) */
@@ -79,32 +183,7 @@ h2 {
     background: linear-gradient(160deg, var(--color-border), var(--color-primary));
 }
 
-/* ===== 버튼 ===== */
-button,
-.button {
-    height: 40px;
-    padding-inline: 16px;
-    border-radius: 9999px;
-    border: none;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-}
-
-[data-variant="outlined"] {
-    background: none;
-    color: inherit;
-    border: 1px solid currentcolor;
-}
-
-[data-variant="accent"] {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-}
-
-/* ===== 로고 (헤더·푸터 공통) ===== */
+/* 로고 (헤더·푸터 공통) */
 .logo {
     display: flex;
     align-items: center;
@@ -113,7 +192,7 @@ button,
     font-weight: 700;
 }
 
-/* ===== 헤더 ===== */
+/* 헤더 */
 header {
     min-height: 64px;
     padding-inline: var(--side);
@@ -133,84 +212,16 @@ header nav a[aria-current="page"] {
     font-weight: 700;
 }
 
-/* ===== 모달 (문의 성공, 메뉴 상세 공통) ===== */
-.modal {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    padding: var(--margin);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.modal[hidden] {
-    display: none;
-}
-
-.modal__overlay {
-    position: absolute;
-    inset: 0;
-    background-color: rgba(11, 24, 32, 0.6);
-}
-
-.modal__card {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    padding: 48px 32px 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    background-color: var(--color-surface);
-    text-align: center;
-}
-
-.modal__close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 40px;
-    padding: 0;
-    background: none;
-    color: var(--color-text-muted);
-}
-
-.modal__icon {
-    width: 72px;
-    height: 72px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-}
-
-.modal__title {
-    font-size: 26px;
-}
-
-.modal__card p {
-    color: var(--color-text-muted);
-}
-
-.modal__confirm {
-    width: 100%;
-    height: 56px;
-    margin-top: 8px;
-    font-weight: 700;
-}
-
-/* ===== 푸터 ===== */
+/* 푸터 */
 footer {
     padding: 48px var(--side);
     border-top: 1px solid var(--color-border);
     background-color: var(--color-surface);
     color: var(--color-text-muted);
+}
+
+footer h5 {
+    color: var(--color-text);
 }
 
 .footer__row {
@@ -230,12 +241,6 @@ footer {
 
 .footer__brand {
     gap: 12px;
-}
-
-.footer__title {
-    color: var(--color-text);
-    font-size: 17px;
-    font-weight: 700;
 }
 
 .footer__info address {
@@ -259,7 +264,7 @@ footer hr {
     border-top: 1px solid var(--color-border);
 }
 
-/* ===== 반응형 ===== */
+/* ------------------------------------- 반응형 ------------------------------------- */
 
 /* 태블릿 (768~1023px) */
 @media (max-width: 1023px) {
@@ -273,10 +278,6 @@ footer hr {
     :root {
         --margin: 20px;
         --section-space: 64px;
-    }
-
-    h2 {
-        font-size: 30px;
     }
 
     header {
@@ -293,7 +294,7 @@ footer hr {
     header nav ul {
         justify-content: space-between;
         gap: 12px;
-        font-size: 15px;
+        font-size: var(--font-size-small);
         white-space: nowrap;
     }
 

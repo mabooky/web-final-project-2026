@@ -14,12 +14,6 @@
     gap: 16px;
 }
 
-.contact__intro h1 {
-    font-size: 40px;
-    font-weight: 800;
-    line-height: 1.3;
-}
-
 .contact__info {
     margin-top: 16px;
     display: flex;
@@ -29,12 +23,8 @@
 
 .contact__info dt {
     color: var(--color-text-muted);
-    font-size: 15px;
+    font-size: var(--font-size-small);
     font-weight: 700;
-}
-
-.contact__info dd {
-    font-size: 20px;
 }
 
 /* ===== 폼 카드 ===== */
@@ -48,7 +38,7 @@
 .contact__required-note {
     margin-bottom: 24px;
     color: var(--color-text-muted);
-    font-size: 15px;
+    font-size: var(--font-size-small);
 }
 
 .contact-form {
@@ -65,7 +55,7 @@
 }
 
 .field label {
-    font-size: 16px;
+    font-size: var(--font-size-h6);
     font-weight: 700;
 }
 
@@ -129,7 +119,7 @@
 /* 에러 상태: 자바스크립트가 .field에 is-error 클래스를 붙인다 */
 .field__error {
     color: var(--color-error);
-    font-size: 15px;
+    font-size: var(--font-size-small);
 }
 
 .field.is-error input {
@@ -141,8 +131,6 @@
     width: 100%;
     height: 56px;
     margin-top: 8px;
-    font-size: 18px;
-    font-weight: 700;
 }
 
 /* ===== 반응형 ===== */
@@ -154,10 +142,6 @@
         grid-template-columns: 1fr;
         gap: 48px;
     }
-
-    .contact__intro h1 {
-        font-size: 34px;
-    }
 }
 
 /* 모바일 (767px 이하) */
@@ -165,10 +149,6 @@
     .contact {
         padding-block: 40px 56px;
         gap: 32px;
-    }
-
-    .contact__intro h1 {
-        font-size: 30px;
     }
 
     .contact__form-card {

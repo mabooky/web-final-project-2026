@@ -7,10 +7,11 @@ main > section:not(.hero) > h2 {
     margin-top: 8px;
 }
 
-.section-desc {
+/* 섹션 제목 바로 아래 설명 문장 */
+main > section:not(.hero) > h2 + p {
     margin-top: 12px;
     color: var(--color-text-muted);
-    font-size: 20px;
+    font-size: var(--font-size-h4);
 }
 
 /* ===== 1. 히어로 ===== */
@@ -29,14 +30,13 @@ main > section:not(.hero) > h2 {
     text-align: center;
 }
 
-.hero .eyebrow {
+.hero .mul-eyebrow {
     color: inherit;
 }
 
-.hero__title {
+/* 히어로 제목은 디자인 시스템 h1보다 크게 */
+.hero h1 {
     font-size: 80px;
-    font-weight: 800;
-    line-height: 1.2;
 }
 
 .hero__button-container {
@@ -93,12 +93,12 @@ main > section:not(.hero) > h2 {
     gap: 4px;
     padding-top: 12px;
     border-top: 2px solid var(--color-primary);
-    font-size: 16px;
+    font-size: var(--font-size-small);
 }
 
 .timeline strong {
     color: var(--color-primary);
-    font-size: 24px;
+    font-size: var(--font-size-h4);
     font-weight: 800;
 }
 
@@ -129,11 +129,6 @@ main > section:not(.hero) > h2 {
     margin-bottom: 8px;
 }
 
-.menu-card h3 {
-    font-size: 22px;
-    font-weight: 700;
-}
-
 .menu-card__notes {
     margin-top: 8px;
     padding-top: 12px;
@@ -141,7 +136,7 @@ main > section:not(.hero) > h2 {
     flex-wrap: wrap;
     gap: 6px 16px;
     border-top: 1px solid var(--color-border);
-    font-size: 15px;
+    font-size: var(--font-size-small);
 }
 
 .menu-card__notes div {
@@ -151,10 +146,8 @@ main > section:not(.hero) > h2 {
 
 .menu-card__notes dt {
     color: var(--color-accent);
-    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    line-height: 1.9;
 }
 
 .menu-card__price {
@@ -182,7 +175,7 @@ main > section:not(.hero) > h2 {
 .gallery figcaption {
     margin-top: 8px;
     color: var(--color-text-muted);
-    font-size: 16px;
+    font-size: var(--font-size-small);
 }
 
 /* ===== 5. 원두 이야기 (배경색 띠 + 큰 숫자 3개) ===== */
@@ -192,7 +185,7 @@ main > section:not(.hero) > h2 {
     text-align: center;
 }
 
-.bean-story .eyebrow {
+.bean-story .mul-eyebrow {
     color: inherit;
 }
 
@@ -220,11 +213,6 @@ main > section:not(.hero) > h2 {
     width: 48px;
     border: none;
     border-top: 2px solid currentcolor;
-}
-
-.bean-story__item h3 {
-    font-size: 22px;
-    font-weight: 700;
 }
 
 /* ===== 6. 오시는 길 (2단, 2번 섹션과 좌우 반전) ===== */
@@ -265,12 +253,8 @@ main > section:not(.hero) > h2 {
 
 /* 태블릿 (768~1023px) */
 @media (max-width: 1023px) {
-    .hero__title {
+    .hero h1 {
         font-size: 64px;
-    }
-
-    .section-desc {
-        font-size: 18px;
     }
 
     .our-story,
@@ -298,12 +282,8 @@ main > section:not(.hero) > h2 {
         padding-top: 96px;
     }
 
-    .hero__title {
+    .hero h1 {
         font-size: 36px;
-    }
-
-    .section-desc {
-        font-size: 18px;
     }
 
     .our-story,
