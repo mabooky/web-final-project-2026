@@ -78,6 +78,10 @@ body {
     font-size: var(--font-size-p);
 }
 
+body, body * {
+    transition: background-color 500ms ease;
+}
+
 h1 { font-size: var(--font-size-h1); font-weight: 800; line-height: 1.2; }
 h2 { font-size: var(--font-size-h2); font-weight: 800; line-height: 1.25; }
 h3 { font-size: var(--font-size-h3); font-weight: 700; line-height: 1.35; }
@@ -119,13 +123,13 @@ a {
 .mul-button {
     position: relative;
     height: 48px;
-    padding-inline: 24px;
+    padding-inline: 12px;
     border-radius: 9999px;
     border: none;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     font-size: var(--font-size-h5);
     font-weight: 700;
     cursor: pointer;
@@ -194,11 +198,16 @@ a {
 
 /* 헤더 */
 header {
-    min-height: 64px;
+    position: relative;
+    height: 80px;
     padding-inline: var(--side);
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
+}
+
+header > .logo {
+    justify-self: start;
 }
 
 header nav ul {
@@ -210,6 +219,28 @@ header nav ul {
 header nav a[aria-current="page"] {
     color: var(--color-primary);
     font-weight: 700;
+}
+
+.header__dark-mode-button {
+    justify-self: end;
+}
+
+body.dark .header__dark-mode-button__icon--dark {
+    display: none;
+}
+
+body:not(.dark) .header__dark-mode-button__icon--light {
+    display: none;
+}
+
+.header__dark-mode-button__label {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .header__dark-mode-button__label {
+        display: inline;
+    }
 }
 
 /* 푸터 */
