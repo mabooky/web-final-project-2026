@@ -116,13 +116,12 @@
     pointer-events: none;
 }
 
-/* 에러 상태: 자바스크립트가 .field에 is-error 클래스를 붙인다 */
-.field__error {
+.field__feedback {
     color: var(--color-error);
     font-size: var(--font-size-small);
 }
 
-.field.is-error input {
+.field--error input {
     border-color: var(--color-error);
 }
 
