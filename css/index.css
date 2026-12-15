@@ -17,7 +17,7 @@ main > section:not(.hero) > h2 + p {
 /* ===== 1. 히어로 ===== */
 .hero {
     position: relative;
-    height: 560px;
+    height: calc(100vh - 80px);
     padding-top: 128px;
     background:
         linear-gradient(rgba(11, 24, 32, 0.45), rgba(11, 24, 32, 0.15)),
