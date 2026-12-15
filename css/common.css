@@ -1,29 +1,227 @@
+/* ===== 폰트 (Pretendard 가변 폰트) ===== */
+@font-face {
+    font-family: 'PretendardVariable';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
+    font-weight: 45 930;
+    font-display: swap;
+}
+
 /* ===== 색상 변수 ===== */
 
 /* 라이트 모드 (모래빛 낮) */
 :root {
-  --color-bg: #F7F2EA;          /* 페이지 배경 */
-  --color-surface: #FFFCF7;     /* 카드, 모달, 헤더, 입력칸 */
-  --color-border: #8E8373;      /* 구분선, 입력칸 테두리 */
-  --color-text: #14252C;        /* 본문 */
-  --color-text-muted: #56636A;  /* 캡션, 연혁 연도, placeholder */
-  --color-primary: #135468;     /* 바다색: 제목 강조, 링크, 기본 버튼 */
-  --color-on-primary: #FFFCF7;  /* primary 위 글자 */
-  --color-accent: #B84F0A;      /* 귤색: CTA 버튼, 강조 글자, 포커스 링 */
-  --color-on-accent: #FFFCF7;   /* accent 위 글자 */
-  --color-error: #B0233E;       /* 폼 에러 */
+    --color-bg: #F7F2EA;          /* 페이지 배경 */
+    --color-surface: #FFFCF7;     /* 카드, 모달, 헤더, 입력칸 */
+    --color-border: #8E8373;      /* 구분선, 입력칸 테두리 */
+    --color-text: #14252C;        /* 본문 */
+    --color-text-muted: #56636A;  /* 캡션, 연혁 연도, placeholder */
+    --color-primary: #135468;     /* 바다색: 제목 강조, 링크, 기본 버튼 */
+    --color-on-primary: #FFFCF7;  /* primary 위 글자 */
+    --color-accent: #B84F0A;      /* 귤색: CTA 버튼, 강조 글자, 포커스 링 */
+    --color-on-accent: #FFFCF7;   /* accent 위 글자 */
+    --color-error: #B0233E;       /* 폼 에러 */
+
+    --margin: 32px;               /* 좌우 여백 */
+    --side: max(var(--margin), calc((100% - 1200px) / 2));  /* 콘텐츠 폭 1200px 제한 */
+    --section-space: 112px;       /* 섹션 위아래 간격 */
 }
 
 /* 다크 모드 (밤바다): body에 dark 클래스가 붙으면 변수 값만 교체 */
 body.dark {
-  --color-bg: #0B1820;
-  --color-surface: #13252E;
-  --color-border: #6C7F88;
-  --color-text: #EDE7DC;
-  --color-text-muted: #A3B0B6;
-  --color-primary: #6BC3D9;
-  --color-on-primary: #0B1820;
-  --color-accent: #F39A3D;
-  --color-on-accent: #0B1820;
-  --color-error: #FF94A6;
+    --color-bg: #0B1820;
+    --color-surface: #13252E;
+    --color-border: #6C7F88;
+    --color-text: #EDE7DC;
+    --color-text-muted: #A3B0B6;
+    --color-primary: #6BC3D9;
+    --color-on-primary: #0B1820;
+    --color-accent: #F39A3D;
+    --color-on-accent: #0B1820;
+    --color-error: #FF94A6;
+}
+
+/* ===== 기본 ===== */
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'PretendardVariable', sans-serif;
+    font-size: 18px;
+}
+
+ul,
+ol {
+    padding: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ===== 섹션 공통 ===== */
+h2 {
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.eyebrow {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+/* 사진 (지도처럼 아직 사진이 없는 자리는 그라디언트로 대체) */
+.photo {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--color-border), var(--color-primary));
+}
+
+/* ===== 버튼 ===== */
+button,
+.button {
+    height: 40px;
+    padding-inline: 16px;
+    border-radius: 9999px;
+    border: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+[data-variant="outlined"] {
+    background: none;
+    color: inherit;
+    border: 1px solid currentcolor;
+}
+
+[data-variant="accent"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* ===== 로고 (헤더·푸터 공통) ===== */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* ===== 헤더 ===== */
+header {
+    min-height: 64px;
+    padding-inline: var(--side);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav ul {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+}
+
+/* ===== 푸터 ===== */
+footer {
+    padding: 48px var(--side);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+}
+
+.footer__row {
+    display: flex;
+}
+
+.footer__row > * {
+    flex: 1;
+}
+
+.footer__brand,
+.footer__info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer__brand {
+    gap: 12px;
+}
+
+.footer__title {
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.footer__info address {
+    font-style: normal;
+}
+
+.footer__sns {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style: none;
+}
+
+.footer__sns a {
+    color: var(--color-primary);
+}
+
+footer hr {
+    margin-block: 32px;
+    border: none;
+    border-top: 1px solid var(--color-border);
+}
+
+/* ===== 반응형 ===== */
+
+/* 태블릿 (768~1023px) */
+@media (max-width: 1023px) {
+    :root {
+        --section-space: 88px;
+    }
+}
+
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+    :root {
+        --margin: 20px;
+        --section-space: 64px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    header {
+        padding-block: 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    header nav {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    header nav ul {
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .footer__row {
+        flex-direction: column;
+        gap: 28px;
+    }
 }
