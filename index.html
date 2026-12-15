@@ -7,6 +7,7 @@
         <title>물마루커피 MULMARU COFFEE</title>
 
         <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
         <link rel="stylesheet" href="css/reset.css">
         <link rel="stylesheet" href="css/common.css">
         <link rel="stylesheet" href="css/index.css">
@@ -119,27 +120,32 @@
                 <p class="mul-eyebrow">GALLERY</p>
                 <h2>머물고 싶은 공간</h2>
                 <p>창밖으로 수평선이 펼쳐지는 자리에 앉아 보세요.</p>
-                <div class="gallery__list">
-                    <figure>
-                        <img class="gallery__photo photo" src="assets/gallery-window.webp" alt="바다가 보이는 창가 좌석" loading="lazy">
-                        <figcaption>창가 좌석</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="gallery__photo photo" src="assets/gallery-roasting.webp" alt="원두를 볶는 로스팅 룸" loading="lazy">
-                        <figcaption>로스팅 룸</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="gallery__photo photo" src="assets/gallery-bar.webp" alt="커피를 내리는 바 카운터" loading="lazy">
-                        <figcaption>바 카운터</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="gallery__photo photo" src="assets/gallery-terrace.webp" alt="수평선이 보이는 바다 테라스" loading="lazy">
-                        <figcaption>바다 테라스</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="gallery__photo photo" src="assets/gallery-entrance.webp" alt="나무 문이 있는 매장 입구" loading="lazy">
-                        <figcaption>매장 입구</figcaption>
-                    </figure>
+                <div class="swiper gallery__slider">
+                    <div class="swiper-wrapper">
+                        <figure class="swiper-slide">
+                            <img class="gallery__photo photo" src="assets/gallery-window.webp" alt="바다가 보이는 창가 좌석" loading="lazy">
+                            <figcaption>창가 좌석</figcaption>
+                        </figure>
+                        <figure class="swiper-slide">
+                            <img class="gallery__photo photo" src="assets/gallery-roasting.webp" alt="원두를 볶는 로스팅 룸" loading="lazy">
+                            <figcaption>로스팅 룸</figcaption>
+                        </figure>
+                        <figure class="swiper-slide">
+                            <img class="gallery__photo photo" src="assets/gallery-bar.webp" alt="커피를 내리는 바 카운터" loading="lazy">
+                            <figcaption>바 카운터</figcaption>
+                        </figure>
+                        <figure class="swiper-slide">
+                            <img class="gallery__photo photo" src="assets/gallery-terrace.webp" alt="수평선이 보이는 바다 테라스" loading="lazy">
+                            <figcaption>바다 테라스</figcaption>
+                        </figure>
+                        <figure class="swiper-slide">
+                            <img class="gallery__photo photo" src="assets/gallery-entrance.webp" alt="나무 문이 있는 매장 입구" loading="lazy">
+                            <figcaption>매장 입구</figcaption>
+                        </figure>
+                    </div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-pagination"></div>
                 </div>
             </section>
 
@@ -218,6 +224,7 @@
             <p>© 2026 MULMARU COFFEE. 기초웹개발론 기말 프로젝트용 가상 브랜드입니다.</p>
         </footer>
         <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
         <script src="./js/common.js"></script>
         <script src="./js/index.js"></script>
     </body>

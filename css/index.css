@@ -156,16 +156,43 @@ main > section:not(.hero) > h2 + p {
     font-weight: 700;
 }
 
-/* ===== 4. 공간 갤러리 (슬라이더 전 단계: 가로 한 줄) ===== */
+/* ===== 4. 공간 갤러리 (Swiper 슬라이더) ===== */
 .gallery {
     background-color: var(--color-surface);
 }
 
-.gallery__list {
+.gallery__slider {
+    --swiper-theme-color: var(--color-accent);
+    --swiper-navigation-color: var(--color-text);
+    --swiper-navigation-size: 18px;
+    --swiper-pagination-bullet-inactive-color: var(--color-border);
+    --swiper-pagination-bullet-inactive-opacity: 1;
     margin-top: 40px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
+    padding-bottom: 48px;
+}
+
+.gallery__slider .swiper-slide {
+    opacity: 0.5;
+    scale: 0.9;
+    transition: opacity 0.3s, scale 0.3s;
+}
+
+.gallery__slider .swiper-slide-active {
+    opacity: 1;
+    scale: 1;
+}
+
+.gallery__slider .swiper-button-prev,
+.gallery__slider .swiper-button-next {
+    top: calc(50% - 24px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+}
+
+.gallery__slider .swiper-pagination {
+    bottom: 0;
 }
 
 .gallery__photo {
@@ -269,10 +296,6 @@ main > section:not(.hero) > h2 + p {
     .menu-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .gallery__list {
-        grid-template-columns: repeat(3, 1fr);
-    }
 }
 
 /* 모바일 (767px 이하) */
@@ -301,10 +324,6 @@ main > section:not(.hero) > h2 + p {
 
     .menu-grid {
         grid-template-columns: 1fr;
-    }
-
-    .gallery__list {
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .bean-story__item-container {
