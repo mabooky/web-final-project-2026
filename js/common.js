@@ -1,3 +1,4 @@
+/* ---------------------------------- 다크 모드 --------------------------------- */
 const darkModeButton = document.querySelector('.header__dark-mode-button');
 const darkModeButtonLabel = document.querySelector('.header__dark-mode-button__label');
 
@@ -11,6 +12,15 @@ darkModeButton.addEventListener('click', () => {
     }
 });
 
+/* --------------------------------- GNB 메뉴 --------------------------------- */
+/** @type {HTMLButtonElement} */
+const nav = document.querySelector('nav');
+const menuButton = document.querySelector('.header__menu-button');
+menuButton.addEventListener('click', () => {
+    nav.toggleAttribute('data-opened');
+});
+
+/* ----------------------------------- 모달 ----------------------------------- */
 let lastFocusedElement = null;
 
 function openModal(modal) {
