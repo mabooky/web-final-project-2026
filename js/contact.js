@@ -5,6 +5,19 @@ const phoneInput = document.querySelector('#phone');
 const successModal = document.querySelector('#success-modal');
 const successModalConfirm = successModal.querySelector('.success-modal__confirm');
 
+const visitDatePicker = flatpickr('#visit-date', {
+    locale: 'ko',
+    enableTime: true,
+    time_24hr: true,
+    dateFormat: 'Y-m-d H:i',
+    minDate: 'today',
+    minTime: '09:00',
+    maxTime: '19:00',
+    minuteIncrement: 30,
+    disable: [(date) => date.getDay() === 2],
+    disableMobile: true,
+});
+
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneRegex = /^(0\d{1,2}-\d{3,4}-\d{4}|0\d{9,10})$/;
 
@@ -99,5 +112,6 @@ contactForm.addEventListener('submit', (event) => {
     }
 
     contactForm.reset();
+    visitDatePicker.clear();
     openSubmitSuccessModal();
 });

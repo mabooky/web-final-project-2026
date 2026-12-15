@@ -125,6 +125,102 @@
     border-color: var(--color-error);
 }
 
+.flatpickr-calendar {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: none;
+    color: var(--color-text);
+}
+
+.flatpickr-calendar.arrowTop::before {
+    border-bottom-color: var(--color-border);
+}
+
+.flatpickr-calendar.arrowTop::after {
+    border-bottom-color: var(--color-surface);
+}
+
+.flatpickr-calendar.arrowBottom::before {
+    border-top-color: var(--color-border);
+}
+
+.flatpickr-calendar.arrowBottom::after {
+    border-top-color: var(--color-surface);
+}
+
+.flatpickr-calendar.hasTime .flatpickr-time {
+    border-top-color: var(--color-border);
+}
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+    fill: var(--color-text);
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+    color: var(--color-text);
+}
+
+.flatpickr-monthDropdown-months .flatpickr-monthDropdown-month {
+    background-color: var(--color-surface);
+}
+
+span.flatpickr-weekday {
+    color: var(--color-text-muted);
+}
+
+.flatpickr-day {
+    color: var(--color-text);
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+    border-color: var(--color-border);
+    background-color: var(--color-bg);
+}
+
+.flatpickr-day.today {
+    border-color: var(--color-accent);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: var(--color-text-muted);
+}
+
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover {
+    background: none;
+    color: var(--color-text-muted);
+    opacity: 0.4;
+}
+
+.flatpickr-time input,
+.flatpickr-time .flatpickr-time-separator {
+    color: var(--color-text);
+}
+
+.flatpickr-time input:hover,
+.flatpickr-time input:focus {
+    background-color: var(--color-bg);
+}
+
+.numInputWrapper span.arrowUp::after {
+    border-bottom-color: var(--color-text-muted);
+}
+
+.numInputWrapper span.arrowDown::after {
+    border-top-color: var(--color-text-muted);
+}
+
 /* ===== 제출 버튼 ===== */
 .contact-form__submit {
     width: 100%;
