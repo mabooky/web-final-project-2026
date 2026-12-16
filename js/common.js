@@ -14,11 +14,17 @@ darkModeButton.addEventListener('click', () => {
 
 /* --------------------------------- GNB 메뉴 --------------------------------- */
 /** @type {HTMLButtonElement} */
-const nav = document.querySelector('nav');
 const menuButton = document.querySelector('.header__menu-button');
+const nav = document.querySelector('nav');
+const anchors = nav.querySelectorAll('a');
+
 menuButton.addEventListener('click', () => {
     nav.toggleAttribute('data-opened');
 });
+
+for (const anchor of anchors) anchor.addEventListener('click', () => {
+    if (nav.hasAttribute('data-opened')) nav.toggleAttribute('data-opened');
+})
 
 /* ----------------------------------- 모달 ----------------------------------- */
 let lastFocusedElement = null;
