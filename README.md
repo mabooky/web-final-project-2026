@@ -218,8 +218,26 @@
 
 ### 문항 1. JavaScript: 다크모드 토글 흐름
 
-> 구현 완료 후 작성
+두 페이지의 공통 동작인 다크모드 토글 로직은 common.js에 작성해 두었다. `document.querySelector('.header__dark-mode-button')`으로 버튼을 찾아 `darkModeButton` 변수로 저장한 뒤, 다음 이벤트 리스너 추가 동작을 실행한다.
 
-### 문항 2. HTML + CSS: 반응형 영역 설명 (시그니처 메뉴 그리드 예정)
+```js
+darkModeButton.addEventListener('click', () => {
+    const changedToDark = document.body.classList.toggle('dark');
 
-> 구현 완료 후 작성
+    if (changedToDark) {
+        darkModeButtonLabel.textContent = '모랫빛 낮 모드';
+    } else {
+        darkModeButtonLabel.textContent = '밤바다 모드';
+    }
+});
+```
+
+먼저 `document.body.classList.toggle('dark')` 식이 평가되면 body에 `.dark` 클래스가 있었다면 제거되고, 없었다면 추가된다(토글). 공통 스타일시트인 common.css에는 :root 요소(html)에서 라이트 모드일 때의 색상 변수 값들이 지정되어있어 body는 `.dark` 클래스가 없다면 이 색상 변수들이 그대로 최하위 요소까지 전달된다. 그러나 `.dark` 클래스가 추가되는 경우 `body.dark { ... }` 내에 정의된 다크 모드일 때의 색상 변수 값들이 상속되는 색상 변수들을 덮어씌우게(override) 된다. 그러면 기존과 다르게 다크 모드일 때의 색상 변수들이 대신 최하위 요소까지 전달된다. 이러한 원리를 통해 클래스 토클 하나로 페이지 전체의 라이트 모드/다크 모드를 구현할 수 있는 것이다.
+
+또한, 함수 `toggle`은 없어서 추가된 경우 `true`를, 있어서 제거된 경우 `false`를 반환하는데, 이 결과값을 활용하여 버튼 라벨 내용을 알맞게 변경하는 동작 또한 수행하고 있음을 볼 수 있다.
+
+
+
+### 문항 2. HTML + CSS: 반응형 영역 설명
+
+메인 페이지에는 물마루커피의 대표 메뉴를 소개하는 섹션이 있다. 여기서는 카드 형태로 세 가지 메뉴가 나오는데, 모바일에서는 1열, 태블릿에서는 2열, 데스크탑에서는 3열로 표시되도록 구현하였다. 카드들을 감싸는 요소는 `div.menu-grid`로, index.css:110을 보면 기본적으로 `display: grid; grid-template-columns: repeat(3, 1fr);` 이렇게 3열로 정의되어 있다. 그리고 index.css 하단에서는 태블릿, 모바일 대응을 위해 미디어 쿼리를 활용하고 있는데, index.css:296에는 `@media (max-width: 1023px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }` 이렇게 정의되어 있다. 이는 최대 1023px까지는 2열 그리드를 적용하라는 의미이며, 동일하게 index.css:320에는 `@media (max-width: 767px) { .menu-grid { grid-template-columns: 1fr } }`, 즉 최대 767px까지는 1열 그리드를 적용하게끔 정의되어 있다. 이렇게 화면 너비가 세 구간으로 나누어져 대표 메뉴가 0px부터 767px까지(모바일)는 1열로, 768px부터 1023px까지(태블릿)는 2열로, 1024px부터(데스크탑)는 3열로 표시된다.
