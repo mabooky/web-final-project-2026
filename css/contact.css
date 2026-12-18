@@ -1,0 +1,276 @@
+/* ===== 레이아웃: 왼쪽 소개 / 오른쪽 폼 카드 ===== */
+.contact {
+    padding: 72px var(--side) 96px;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+/* ===== 소개 ===== */
+.contact__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact__info {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact__info dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    font-weight: 700;
+}
+
+/* ===== 폼 카드 ===== */
+.contact__form-card {
+    padding: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background-color: var(--color-surface);
+}
+
+.contact__required-note {
+    margin-bottom: 24px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* ===== 입력 항목 ===== */
+.field label {
+    font-size: var(--font-size-h6);
+    font-weight: 700;
+}
+
+.field__required {
+    color: var(--color-error);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    height: 52px;
+    margin-top: 8px;
+    padding-inline: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.field textarea {
+    height: auto;
+    min-height: 120px;
+    padding-block: 14px;
+    resize: vertical;
+}
+
+.field ::placeholder {
+    color: var(--color-text-muted);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+/* 날짜·인원 입력칸 오른쪽 아이콘 */
+.field__control {
+    position: relative;
+}
+
+.field__control select {
+    appearance: none;
+    padding-right: 48px;
+}
+
+.field__control input {
+    padding-right: 48px;
+}
+
+.field__icon {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.field__feedback {
+    color: var(--color-error);
+    font-size: var(--font-size-small);
+}
+
+.field--error input {
+    border-color: var(--color-error);
+}
+
+.flatpickr-calendar {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: none;
+    color: var(--color-text);
+}
+
+.flatpickr-calendar.arrowTop::before {
+    border-bottom-color: var(--color-border);
+}
+
+.flatpickr-calendar.arrowTop::after {
+    border-bottom-color: var(--color-surface);
+}
+
+.flatpickr-calendar.arrowBottom::before {
+    border-top-color: var(--color-border);
+}
+
+.flatpickr-calendar.arrowBottom::after {
+    border-top-color: var(--color-surface);
+}
+
+.flatpickr-calendar.hasTime .flatpickr-time {
+    border-top-color: var(--color-border);
+}
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+    fill: var(--color-text);
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+    color: var(--color-text);
+}
+
+.flatpickr-monthDropdown-months .flatpickr-monthDropdown-month {
+    background-color: var(--color-surface);
+}
+
+span.flatpickr-weekday {
+    color: var(--color-text-muted);
+}
+
+.flatpickr-day {
+    color: var(--color-text);
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+    border-color: var(--color-border);
+    background-color: var(--color-bg);
+}
+
+.flatpickr-day.today {
+    border-color: var(--color-accent);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: var(--color-text-muted);
+}
+
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover {
+    background: none;
+    color: var(--color-text-muted);
+    opacity: 0.4;
+}
+
+.flatpickr-time input,
+.flatpickr-time .flatpickr-time-separator {
+    color: var(--color-text);
+}
+
+.flatpickr-time input:hover,
+.flatpickr-time input:focus {
+    background-color: var(--color-bg);
+}
+
+.numInputWrapper span.arrowUp::after {
+    border-bottom-color: var(--color-text-muted);
+}
+
+.numInputWrapper span.arrowDown::after {
+    border-top-color: var(--color-text-muted);
+}
+
+/* ===== 제출 버튼 ===== */
+.contact-form__submit {
+    width: 100%;
+    height: 56px;
+    margin-top: 8px;
+}
+
+.success-modal__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.success-modal__icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.success-modal__card p {
+    color: var(--color-text-muted);
+}
+
+.success-modal__confirm {
+    width: 100%;
+    height: 56px;
+    margin-top: 8px;
+}
+
+/* ===== 반응형 ===== */
+
+/* 태블릿 (768~1023px): 소개 위, 폼 아래 */
+@media (max-width: 1023px) {
+    .contact {
+        padding-block: 56px 72px;
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
+
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+    .contact {
+        padding-block: 40px 56px;
+        gap: 32px;
+    }
+
+    .contact__form-card {
+        padding: 24px 20px;
+    }
+}

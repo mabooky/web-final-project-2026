@@ -1,0 +1,331 @@
+/* 섹션 공통 간격 */
+main > section:not(.hero) {
+    padding: var(--section-space) var(--side);
+}
+
+main > section:not(.hero) > h2 {
+    margin-top: 8px;
+}
+
+/* 섹션 제목 바로 아래 설명 문장 */
+main > section:not(.hero) > h2 + p {
+    margin-top: 12px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-h4);
+}
+
+/* ===== 1. 히어로 ===== */
+.hero {
+    position: relative;
+    height: calc(100dvh - 80px);
+    padding-top: 128px;
+    background:
+        linear-gradient(rgba(11, 24, 32, 0.45), rgba(11, 24, 32, 0.15)),
+        url("../assets/hero.webp") center / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #FFFCF7; /* 사진 위 글자: 다크 모드에서도 항상 밝은 색 */
+    text-align: center;
+}
+
+.hero .mul-eyebrow {
+    color: inherit;
+}
+
+/* 히어로 제목은 디자인 시스템 h1보다 크게 */
+.hero h1 {
+    font-size: 80px;
+}
+
+.hero__button-container {
+    margin-top: 24px;
+    display: flex;
+    gap: 8px;
+}
+
+.hero__scroll {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ===== 2. Our Story (2단) ===== */
+.our-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.our-story__photo {
+    aspect-ratio: 4 / 5;
+}
+
+.our-story__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    > p {
+        text-align: justify;
+        word-break: keep-all;
+    }
+
+    span {
+        word-break: keep-all;
+    }
+}
+
+.timeline {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    list-style: none;
+}
+
+.timeline li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 2px solid var(--color-primary);
+    font-size: var(--font-size-small);
+}
+
+.timeline strong {
+    color: var(--color-primary);
+    font-size: var(--font-size-h4);
+    font-weight: 800;
+}
+
+.timeline span {
+    color: var(--color-text-muted);
+}
+
+/* ===== 3. 시그니처 메뉴 (3열 카드 그리드) ===== */
+.menu-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.menu-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+.menu-card__photo {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 8px;
+}
+
+.menu-card__notes {
+    margin-top: 8px;
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    border-top: 1px solid var(--color-border);
+    font-size: var(--font-size-small);
+}
+
+.menu-card__notes div {
+    display: flex;
+    gap: 6px;
+}
+
+.menu-card__notes dt {
+    color: var(--color-accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.menu-card__price {
+    margin-top: auto;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* ===== 4. 공간 갤러리 (Swiper 슬라이더) ===== */
+.gallery {
+    background-color: var(--color-surface);
+}
+
+.gallery__slider {
+    --swiper-theme-color: var(--color-accent);
+    --swiper-navigation-color: var(--color-text);
+    --swiper-navigation-size: 18px;
+    --swiper-pagination-bullet-inactive-color: var(--color-border);
+    --swiper-pagination-bullet-inactive-opacity: 1;
+    margin-top: 40px;
+    padding-bottom: 48px;
+}
+
+.gallery__slider .swiper-slide {
+    opacity: 0.5;
+    scale: 0.9;
+    transition: opacity 0.3s, scale 0.3s;
+}
+
+.gallery__slider .swiper-slide-active {
+    opacity: 1;
+    scale: 1;
+}
+
+.gallery__slider .swiper-button-prev,
+.gallery__slider .swiper-button-next {
+    top: calc(50% - 24px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+}
+
+.gallery__slider .swiper-pagination {
+    bottom: 0;
+}
+
+.gallery__photo {
+    aspect-ratio: 3 / 4;
+}
+
+.gallery figcaption {
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+/* ===== 5. 원두 이야기 (배경색 띠 + 큰 숫자 3개) ===== */
+.bean-story {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    text-align: center;
+}
+
+.bean-story .mul-eyebrow {
+    color: inherit;
+}
+
+.bean-story__item-container {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.bean-story__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.bean-story__number {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.bean-story__item hr {
+    width: 48px;
+    border: none;
+    border-top: 2px solid currentcolor;
+}
+
+/* ===== 6. 오시는 길 (2단, 2번 섹션과 좌우 반전) ===== */
+.location {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.location__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.location dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 24px;
+}
+
+.location dt {
+    color: var(--color-text-muted);
+    font-weight: 700;
+}
+
+.location__contact-button {
+    margin-top: 16px;
+}
+
+.location__map {
+    aspect-ratio: 4 / 3;
+}
+
+/* ===== 반응형 ===== */
+
+/* 태블릿 (768~1023px) */
+@media (max-width: 1023px) {
+    .hero h1 {
+        font-size: 64px;
+    }
+
+    .our-story,
+    .location {
+        gap: 40px;
+    }
+
+    .timeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .our-story,
+    .location {
+        grid-template-columns: 1fr;
+    }
+
+    .our-story__photo {
+        aspect-ratio: 4 / 3;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bean-story__item-container {
+        grid-template-columns: 1fr;
+    }
+
+    .bean-story__number {
+        font-size: 56px;
+    }
+}
